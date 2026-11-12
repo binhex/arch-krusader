@@ -32,6 +32,7 @@ docker run -d \
     -e WEBPAGE_TITLE=<name shown in browser tab> \
     -e VNC_PASSWORD=<password for web ui> \
     -e ENABLE_STARTUP_SCRIPTS=<yes|no> \
+    -e STARTUP_SCRIPTS_MODE=<wait|parallel> \
     -e HEALTHCHECK_COMMAND=<command> \
     -e HEALTHCHECK_ACTION=<action> \
     -e HEALTHCHECK_HOSTNAME=<hostname> \
@@ -59,6 +60,7 @@ docker run -d \
     -e WEBPAGE_TITLE=Tower \
     -e VNC_PASSWORD=mypassword \
     -e ENABLE_STARTUP_SCRIPTS=yes \
+    -e STARTUP_SCRIPTS_MODE=wait \
     -e UMASK=000 \
     -e WEBUI_PORT=6080 \
     -e PUID=0 \
@@ -93,6 +95,10 @@ additional packages from the official Arch Repository or the Arch User
 Repository (AUR) via scripts located in the folder `/config/home/scripts/`. A
 sample script is located at `/config/home/scripts/example-startup-script.sh`
 with comments to guide the user on script creation.
+
+`STARTUP_SCRIPTS_MODE` controls how the startup scripts are executed, set to
+`wait` (default) to run each script in turn and wait for it to complete before
+the next script runs, or `parallel` to run all scripts at the same time.
 
 User ID (PUID) and Group ID (PGID) can be found by issuing the following command
 for the user you want to run the container as:-
